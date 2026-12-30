@@ -7,7 +7,9 @@ multiple authors (human or agent) produce one coherent workshop.
 
 - **Informational** (`tutorials/NN_Name.ipynb`, `00`–`08`): purely
   instructive, no exercises. Committed WITH executed outputs (the lisatools
-  Sphinx docs import them with `nbsphinx_execute = "never"`).
+  Sphinx docs import them with `nbsphinx_execute = "never"`). One exception:
+  `00a_InstallCheck.ipynb` is committed without outputs, because its results
+  belong to the computer that runs it.
 - **Further / exercises** (`tutorials/further/`): the workshop exercise
   series (Tasks + Questions). The ANSWER notebooks
   (`further/answers/XN_Name-complete.ipynb`) are the source of truth and
