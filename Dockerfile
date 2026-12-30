@@ -1,4 +1,4 @@
-# The workshop environment: every tutorial except 09, on the CPU, without a compiler.
+# The workshop environment: every tutorial, on the CPU, without a compiler.
 #
 #   docker build -t latw .                       everything
 #   docker build -t latw:small --target small .  without the 5.1 GB file that EMRIs need
@@ -70,7 +70,6 @@ import lisatools.globalfit.stock.erebor; \
 from lisatools.wdm_lookup_store import resolve_gb_lookup_table; \
 print(resolve_gb_lookup_table())"
 
-# without tutorial 09, see .dockerignore
 COPY --chown=latw:latw tutorials ./tutorials/
 
 EXPOSE 8888
