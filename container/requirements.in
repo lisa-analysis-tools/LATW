@@ -1,0 +1,60 @@
+# Packages from PyPI that the image needs. requirements.txt is made from this file:
+#
+#   uv pip compile container/requirements.in --python-version 3.12 \
+#       --python-platform x86_64-manylinux_2_28 --only-binary :all: \
+#       --no-annotate -o container/requirements.txt
+#
+# The result is the same for aarch64-manylinux_2_28.
+
+# numerics
+astropy==7.2.0
+cudakima==0.2.3
+h5py==3.16.0
+lisaconstants==2.0.2
+multispline==0.8.5
+numba==0.65.1
+numpy==2.4.5
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.17.1
+
+# phentax: the versions in its own lock file
+diffrax==0.7.0
+equinox==0.13.2
+jax==0.8.1
+jaxlib==0.8.1
+jaxtyping==0.3.3
+lineax==0.0.8
+optimistix==0.0.11
+
+# running a global fit; mpich brings the MPI library that mpi4py needs
+mpi4py==4.1.2
+mpich==5.0.3
+
+# plots
+chainconsumer==1.3.0
+corner==2.2.3
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# readers that lisatools depends on (code only, no data)
+mojito==0.5.0
+mojito-processor==0.6.3
+
+# small dependencies of the family
+jsonschema
+nvidia-ml-py
+platformdirs
+pydantic
+pytest
+pyyaml
+requests
+rich
+tqdm
+wrapt
+
+# notebooks
+ipykernel
+ipywidgets
+jupyterlab
+nbconvert

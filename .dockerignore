@@ -1,0 +1,7 @@
+# Only what the Dockerfile copies.
+*
+!container
+!tutorials
+tutorials/gf_output*
+tutorials/further/gf_output*
+**/.ipynb_checkpoints

@@ -11,7 +11,7 @@ LATW dev branch — the tutorials here require the development stack.
 Install it with the LISAanalysistools dev installer (clones and
 editable-installs every sibling repo, including this one):
 
-    git clone https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
+    git clone -b dev https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
     bash LISAanalysistools/install.sh
 
 For the pip-release tutorials (conda + `pip install lisaanalysistools ...`),

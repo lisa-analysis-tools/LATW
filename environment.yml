@@ -1,0 +1,26 @@
+# What you need before you build the LISA Analysis Tools from source: Python, compilers,
+# LAPACK, MPI and Jupyter. INSTALL.md has the commands that come after this one:
+#
+#   conda env create -f environment.yml
+#
+# To follow the workshop you do not need this file. Use the container (INSTALL.md).
+name: lisatools
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - cxx-compiler
+  - fortran-compiler
+  - cmake
+  - ninja
+  - pkg-config
+  # LAPACK for the compiled packages. Only the netlib builds have the files for pkg-config.
+  - libblas=*=*netlib
+  - liblapack=*=*netlib
+  - liblapacke=*=*netlib
+  - mpich
+  - mpi4py
+  - jupyterlab

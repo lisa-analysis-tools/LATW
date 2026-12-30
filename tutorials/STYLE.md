@@ -5,9 +5,11 @@ multiple authors (human or agent) produce one coherent workshop.
 
 ## The two tiers
 
-- **Informational** (`tutorials/NN_Name.ipynb`, `00`–`08`): purely
+- **Informational** (`tutorials/NN_Name.ipynb`, `00`–`10`): purely
   instructive, no exercises. Committed WITH executed outputs (the lisatools
-  Sphinx docs import them with `nbsphinx_execute = "never"`).
+  Sphinx docs import them with `nbsphinx_execute = "never"`). One exception:
+  `00a_InstallCheck.ipynb` is committed without outputs, because its results
+  belong to the computer that runs it.
 - **Further / exercises** (`tutorials/further/`): the workshop exercise
   series (Tasks + Questions). The ANSWER notebooks
   (`further/answers/XN_Name-complete.ipynb`) are the source of truth and
@@ -23,7 +25,7 @@ multiple authors (human or agent) produce one coherent workshop.
 2. **Cell 2** (markdown): the environment cell. Dev branch = NO Colab
    support; state that this notebook requires the development stack:
    ```
-   git clone https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
+   git clone -b dev https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
    bash LISAanalysistools/install.sh
    ```
 3. **Cell 3** (code): thread pins FIRST, then standard imports:
@@ -90,7 +92,7 @@ multiple authors (human or agent) produce one coherent workshop.
 ## Budgets (checked by `scripts/run_all.sh` at every gate)
 
 - **Runtime**: 00 <1 min; 01 ≤10 min; 02/03/06 ≤5 min; 04/05 ≤8 min;
-  07 ≤10 min; 08 ≤20 min; every X answer notebook ≤10 min. Laptop CPU,
+  07 ≤10 min; 08 ≤20 min; 09 ≤3 min; every X answer notebook ≤10 min. Laptop CPU,
   one kernel at a time, all thread env pinned to 1.
 - **Memory**: size every example so peak RSS stays at a few GB and the
   laptop stays responsive — short Tobs / small WDM grids / low leaf

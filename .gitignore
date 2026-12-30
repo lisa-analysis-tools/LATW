@@ -161,3 +161,6 @@ cython_debug/
 
 # tutorial run artifacts (HDF5 backends, plots)
 tutorials/gf_output*/
+
+# output of scripts/execute_notebooks.py
+executed/
