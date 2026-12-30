@@ -12,18 +12,17 @@ use the [`main` branch](https://github.com/lisa-analysis-tools/LATW/tree/main)
 instead. That is the branch policy of this repo: `main` ↔ pip releases,
 `dev` ↔ the install.sh development stack (see [CLAUDE.md](CLAUDE.md)).
 
-## Installation (dev stack — no Colab, no pip releases)
+## Installation
 
-The dev tutorials need the editable development installation:
+[INSTALL.md](INSTALL.md) has the commands.
 
-```
-git clone https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
-bash LISAanalysistools/install.sh
-```
+- To follow the workshop, use the container. It works on Linux, macOS and Windows, and you
+  compile nothing.
+- To change the packages, install them from source with `LISAanalysistools/install.sh`. It clones
+  the sibling repos (this one too) side by side, checks out the development branches and
+  installs everything as editable packages.
 
-This clones the sibling repos (including this one) side by side, checks
-out the development branches, and editable-installs everything. Then
-`jupyter lab` in `LATW/tutorials/` and start with `00`.
+Then start with `tutorials/00a_InstallCheck.ipynb`. It says within a minute whether everything works.
 
 ## The tutorials
 
@@ -31,21 +30,26 @@ out the development branches, and editable-installs everything. Then
 each section opens with a TL;DR and one minimal cell, with "Going deeper"
 subsections for pipeline developers:
 
+- `00a` Install check: is everything there, and does a tiny global fit run?
 - `00` Setup & Atlas — installation, how to use the tutorials + docs, and
   a map of the whole ecosystem (what lives where and how to find it).
 - `01` A global fit in four lines — run a small stock global fit, then
   pull every structured product out of it and see every knob.
-- `02` Foundations — domains (TD/FD/STFT/WDM), sensitivity, the detector,
-  and `AnalysisContainer` (from one SNR to the global fit's residuals).
-- `03` Response & TDI — from a waveform to a LISA data stream.
-- `04` Source waveforms — GB, MBHB, EMRI, SOBHB with the stock classes
-  (exactly the way the global fit builds them).
-- `05` Sampling with Eryn — from a toy MCMC to the global fit's engine.
-- `06` Backends & the dev workflow — Python/C++/CUDA/JAX, install.sh,
-  and how to develop for the stack.
-- `07` Stock global fits in depth — data processors, settings, recipes,
+- `02` Stock global fits in depth — data processors, settings, recipes,
   and writing your own Move-level module.
-- `08` Stock global fit gallery — a deep demo of every stock fit.
+- `03` Stock global fit gallery — a deep demo of every stock fit.
+- `04` Foundations — domains (TD/FD/STFT/WDM), sensitivity, the detector,
+  and `AnalysisContainer` (from one SNR to the global fit's residuals).
+- `05` Response & TDI — from a waveform to a LISA data stream.
+- `06` Source waveforms — GB, MBHB, EMRI, SOBHB with the stock classes
+  (exactly the way the global fit builds them).
+- `07` Sampling with Eryn — from a toy MCMC to the global fit's engine.
+- `08` Backends & the dev workflow — Python/C++/CUDA/JAX, install.sh,
+  and how to develop for the stack.
+- `09` Reading a run's output — samples, noise, residuals and band-by-band
+  results from the store of a global fit.
+- `10` Joint light-curve and gravitational-wave fit of one binary (contributed
+  by Michael Coughlin; it runs with a small eclipse model, or with `lcurve_rs`)
 
 **Exercise track** (`tutorials/further/`) — the workshop series proper
 (Tasks + Questions; answers in `further/answers/`). Baseline: if you want

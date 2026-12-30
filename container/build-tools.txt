@@ -1,0 +1,10 @@
+# Only needed to compile the family. Removed again at the end of the build.
+# All packages must be built with the same nanobind: they exchange objects.
+cmake==4.5.2
+Cython==3.3.2
+hatchling==1.33.0
+nanobind==2.12.0
+ninja==1.13.2
+scikit-build-core==1.2.1
+setuptools-scm==10.3.4
+uv-build==0.8.24
