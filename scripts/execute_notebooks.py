@@ -25,10 +25,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Notebooks that are not executed, and why.
-EXCLUDED = {
-    "09_GlobalFitOutput.ipynb": "reads the store of a run on data that is not public",
+# Notebooks that need a function of lisatools which the version in container/pins.txt may
+# not have yet: the function, and the pull request that adds it. They run as soon as it is
+# there. Remove the entry once the pin has moved past that pull request.
+NEEDS = {
+    "09_ReadAStore.ipynb": ("open_store", "lisa-analysis-tools #116"),
 }
+
+
+def why_not(name):
+    """Why this notebook cannot run with the installed lisatools; empty if it can."""
+    if name not in NEEDS:
+        return ""
+    import lisatools
+
+    function, source = NEEDS[name]
+    return "" if hasattr(lisatools, function) else f"needs lisatools.{function} ({source})"
 
 
 def all_notebooks():
@@ -129,8 +141,8 @@ def main():
 
     rows = []
     for source in notebooks:
-        if source.name in EXCLUDED:
-            row = ("not run", 0.0, 0.0, EXCLUDED[source.name])
+        if reason := why_not(source.name):
+            row = ("not run", 0.0, 0.0, reason)
         else:
             print(f"{time.strftime('%H:%M:%S')} {source.stem}", flush=True)
             row = run(source, out, args.minutes)
