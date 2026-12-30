@@ -1,0 +1,82 @@
+# Builds the workshop image and executes the tutorials in it, one after the other.
+# The image is not pushed anywhere.
+name: Notebooks
+
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - container/**
+      - tutorials/**
+      - scripts/execute_notebooks.py
+      - .github/workflows/notebooks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebooks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  notebooks:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: All notebooks (amd64)
+            artifact: notebooks-amd64
+            runner: ubuntu-24.04
+            target: full
+            # Which notebooks run, and why 09 does not: scripts/execute_notebooks.py.
+            # 09 reads the store of a run on data that is not public.
+            notebooks: ""
+          - name: Install check (arm64)
+            artifact: install-check-arm64
+            runner: ubuntu-24.04-arm
+            target: small
+            notebooks: tutorials/00a_InstallCheck.ipynb
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Make room on the disk
+        # The image and its build take more than 10 GB.
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          df -h /
+      - name: Build the image
+        run: docker build --target ${{ matrix.target }} -t latw .
+      - name: Size of the image
+        run: |
+          docker image inspect latw --format '{{.Size}}' |
+            awk '{ printf "The image (%s) is %.1f GB.\n\n", "${{ matrix.target }}", $1 / 1e9 }' |
+            tee -a "$GITHUB_STEP_SUMMARY"
+          df -h /
+      - name: Execute the notebooks
+        # At most 30 minutes per notebook. One that stops does not stop the others.
+        # The limit here is shorter than that of the job, so that the results are kept.
+        timeout-minutes: 300
+        run: |
+          mkdir -m 777 executed
+          docker run --rm \
+            -v "$PWD/scripts:/home/latw/LATW/scripts:ro" \
+            -v "$PWD/executed:/home/latw/LATW/executed" \
+            latw python scripts/execute_notebooks.py --minutes 30 ${{ matrix.notebooks }}
+      - name: Show the table
+        if: always()
+        run: cat executed/results.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the notebooks and the table
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: executed
+          retention-days: 14
