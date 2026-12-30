@@ -12,7 +12,7 @@
 
 ARG PYTHON_IMAGE=python:3.12.16-slim-trixie@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
-# ---- compile the family; nothing of this stage is kept but /opt/latw and /tutorials ----
+# ---- compile the family; nothing of this stage is kept but /opt/latw ----
 FROM ${PYTHON_IMAGE} AS build
 
 RUN apt-get update \
@@ -31,11 +31,6 @@ COPY container/pins.txt container/build_family.sh /container/
 RUN bash /container/build_family.sh /src \
     && pip uninstall -y -r /container/build-tools.txt \
     && pip check
-
-# Tutorials 02 and 03 are stored with results from a data set that is not public, so
-# their stored output stays outside. Tutorial 09 is left out in .dockerignore.
-COPY tutorials /tutorials
-RUN jupyter nbconvert --clear-output --inplace /tutorials/02_*.ipynb /tutorials/03_*.ipynb
 
 # ---- the image without the large EMRI file ----
 FROM ${PYTHON_IMAGE} AS small
@@ -75,7 +70,8 @@ import lisatools.globalfit.stock.erebor; \
 from lisatools.wdm_lookup_store import resolve_gb_lookup_table; \
 print(resolve_gb_lookup_table())"
 
-COPY --from=build --chown=latw:latw /tutorials ./tutorials/
+# without tutorial 09, see .dockerignore
+COPY --chown=latw:latw tutorials ./tutorials/
 
 EXPOSE 8888
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser"]
