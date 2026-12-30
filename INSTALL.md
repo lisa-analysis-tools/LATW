@@ -10,7 +10,8 @@ A container is a small Linux system in a box. The program that runs it is called
 
 ## The container
 
-You need about 10 GB of free disk space, and 6 GB of memory that Docker may use.
+You need about 10 GB of free disk space, and 8 GB of memory that Docker may use. With 5 GB,
+everything runs except tutorial 02, which needs 7 GB.
 
 ### 1. Install Docker
 
@@ -67,8 +68,8 @@ Extreme mass-ratio inspirals need a file of 5.1 GB, and all of it is loaded into
 image above leaves it out, and the EMRI cells of tutorials 03 and 06 and of exercise X2 stop with
 the message that the file was not found. You can read their results on GitHub.
 
-With this file, tutorial 06 and exercise X2 take about 12 GB of memory. If your computer has more
-than 16 GB, you can build the image with the file. Leave out `:small` and the target, here and
+With this file, tutorial 03 takes 13 GB of memory, 06 takes 8 GB, and exercise X2 takes 7 GB. If
+your computer has more than 16 GB, you can build the image with the file. Leave out `:small` and the target, here and
 in step 3:
 
 ```
