@@ -46,16 +46,17 @@ $common = "--no-build-isolation", "--no-deps", "-w", "$B\wheels", "-C", "cmake.b
 ## 4. Sources and patches
 ```powershell
 mkdir $B; cd $B
-git clone -c core.autocrlf=false -b v1.2.5  https://github.com/mikekatz04/LISAanalysistools.git lisatools
-git clone -c core.autocrlf=false -b v1.2.4  https://github.com/mikekatz04/GBGPU.git gbgpu
+git clone -c core.autocrlf=false -b v1.2.5  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git lisatools
+git clone -c core.autocrlf=false -b v1.2.4  https://github.com/lisa-analysis-tools/GBGPU.git gbgpu
 git clone -c core.autocrlf=false -b v1.1.11 https://github.com/mikekatz04/lisa-on-gpu.git flr
-git clone -c core.autocrlf=false -b v1.2.3  https://github.com/mikekatz04/BBHx.git bbhx
+git clone -c core.autocrlf=false -b v1.2.3  https://github.com/lisa-analysis-tools/BBHx.git bbhx
 ```
 Until upstream releases include them, apply these PRs (their diffs are against the default branches;
 they apply to the tags, and the compiled changes were verified there):
 - **lisatools** [#90](https://github.com/lisa-analysis-tools/lisa-analysis-tools/pull/90): expose
   `OrbitsWrap.ptr`. Without it the fastlisaresponse and bbhx response kernels raise
   `TypeError: an integer is required` (all platforms; item 2 of the README's macOS known issue).
+  Merged after 1.2.8, so later releases do not need it.
 - **bbhx** [#32](https://github.com/lisa-analysis-tools/BBHx/pull/32): replace a variable-length array
   in `Likelihood.cu` with `std::vector`; MSVC rejects VLAs (`C2131`).
 - **bbhx** [#33](https://github.com/lisa-analysis-tools/BBHx/pull/33): read the arrays of pointers as
