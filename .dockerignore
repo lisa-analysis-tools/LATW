@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies.
+*
+!container
+!tutorials
+# reads the store of a run on data that is not public, and shows results from it
+tutorials/09_GlobalFitOutput.ipynb
+tutorials/gf_output*
+tutorials/further/gf_output*
+**/.ipynb_checkpoints
