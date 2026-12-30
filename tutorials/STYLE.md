@@ -25,7 +25,7 @@ multiple authors (human or agent) produce one coherent workshop.
 2. **Cell 2** (markdown): the environment cell. Dev branch = NO Colab
    support; state that this notebook requires the development stack:
    ```
-   git clone https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
+   git clone -b dev https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
    bash LISAanalysistools/install.sh
    ```
 3. **Cell 3** (code): thread pins FIRST, then standard imports:
