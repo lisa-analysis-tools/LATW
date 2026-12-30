@@ -12,18 +12,17 @@ use the [`main` branch](https://github.com/lisa-analysis-tools/LATW/tree/main)
 instead. That is the branch policy of this repo: `main` ↔ pip releases,
 `dev` ↔ the install.sh development stack (see [CLAUDE.md](CLAUDE.md)).
 
-## Installation (dev stack — no Colab, no pip releases)
+## Installation
 
-The dev tutorials need the editable development installation:
+[INSTALL.md](INSTALL.md) has the commands.
 
-```
-git clone https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
-bash LISAanalysistools/install.sh
-```
+- To follow the workshop, use the container. It works on Linux, macOS and Windows, and you
+  compile nothing.
+- To change the packages, install them from source with `LISAanalysistools/install.sh`. It clones
+  the sibling repos (this one too) side by side, checks out the development branches and
+  installs everything as editable packages.
 
-This clones the sibling repos (including this one) side by side, checks
-out the development branches, and editable-installs everything. Then
-`jupyter lab` in `LATW/tutorials/` and start with `00`.
+Then start with `tutorials/00a_InstallCheck.ipynb`. It says within a minute whether everything works.
 
 ## The tutorials
 
@@ -31,6 +30,7 @@ out the development branches, and editable-installs everything. Then
 each section opens with a TL;DR and one minimal cell, with "Going deeper"
 subsections for pipeline developers:
 
+- `00a` Install check: is everything there, and does a tiny global fit run?
 - `00` Setup & Atlas — installation, how to use the tutorials + docs, and
   a map of the whole ecosystem (what lives where and how to find it).
 - `01` A global fit in four lines — run a small stock global fit, then
