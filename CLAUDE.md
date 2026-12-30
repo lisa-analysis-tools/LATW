@@ -24,7 +24,7 @@ Tools–wide coding rules live in
 
 ## Repo layout (dev branch)
 
-- `tutorials/NN_*.ipynb` — informational track (00–08), committed WITH
+- `tutorials/NN_*.ipynb` — informational track (00–10), committed WITH
   executed outputs (the lisatools Sphinx docs render them without
   re-executing).
 - `tutorials/further/answers/XN_*-complete.ipynb` — exercise answer keys

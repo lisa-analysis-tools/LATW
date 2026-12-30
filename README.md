@@ -46,8 +46,9 @@ subsections for pipeline developers:
 - `07` Sampling with Eryn — from a toy MCMC to the global fit's engine.
 - `08` Backends & the dev workflow — Python/C++/CUDA/JAX, install.sh,
   and how to develop for the stack.
-- `09` Reading a run's output — samples, noise, residuals and band-by-band
-  results from the store of a global fit.
+- `09` Reading the output of a global fit — has it settled, do the walkers
+  agree, what are the parameters, does the residual look like noise? With
+  `lisatools.open_store`, on a small synthetic fit.
 - `10` Joint light-curve and gravitational-wave fit of one binary (contributed
   by Michael Coughlin; it runs with a small eclipse model, or with `lcurve_rs`)
 
