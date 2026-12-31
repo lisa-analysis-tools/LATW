@@ -16,7 +16,6 @@ results.csv. The exit code is 1 if a notebook stopped.
 import argparse
 import csv
 import os
-import pkgutil
 import re
 import signal
 import subprocess
@@ -25,28 +24,6 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-
-# Notebooks that need a part of lisatools which the version in container/pins.txt may not
-# have yet: its name, and the pull request that adds it. They run as soon as it is there.
-# Remove the entry once the pin has moved past that pull request.
-NEEDS = {
-    "09_ReadAStore.ipynb": ("lisatools.open_store", "lisa-analysis-tools #116"),
-    "11_BlocksAndOneWalker.ipynb": (
-        "lisatools.globalfit.singlewalker", "lisa-analysis-tools #126"),
-}
-
-
-def why_not(name):
-    """Why this notebook cannot run with the installed lisatools; empty if it can."""
-    if name not in NEEDS:
-        return ""
-    needed, source = NEEDS[name]
-    try:
-        pkgutil.resolve_name(needed)
-        return ""
-    except AttributeError:
-        return f"needs {needed} ({source})"
-
 
 def all_notebooks():
     """The tutorials, and the answers of the exercises (the exercises have empty cells)."""
@@ -146,11 +123,8 @@ def main():
 
     rows = []
     for source in notebooks:
-        if reason := why_not(source.name):
-            row = ("not run", 0.0, 0.0, reason)
-        else:
-            print(f"{time.strftime('%H:%M:%S')} {source.stem}", flush=True)
-            row = run(source, out, args.minutes)
+        print(f"{time.strftime('%H:%M:%S')} {source.stem}", flush=True)
+        row = run(source, out, args.minutes)
         rows.append((source.stem, *row))
         print("         {}, {:.1f} min, {:.1f} GB {}".format(*row), flush=True)
         write_tables(rows, out)  # each time, so that a job that is cancelled leaves a table

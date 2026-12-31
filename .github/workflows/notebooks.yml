@@ -34,23 +34,12 @@ jobs:
             artifact: notebooks-amd64
             runner: ubuntu-24.04
             target: full
-            # All of them; 09 and 11 only with a lisatools that has what they need, see the last entry.
             notebooks: ""
           - name: Install check (arm64)
             artifact: install-check-arm64
             runner: ubuntu-24.04-arm
             target: small
             notebooks: tutorials/00a_InstallCheck.ipynb
-          # TEMPORARY: tutorials 09 and 11 with the branch of lisa-analysis-tools #126, which
-          # contains #116. When both are merged and container/pins.txt has moved past them,
-          # remove this entry and the step "Use another branch of lisatools". The first job
-          # runs 09 and 11 then.
-          - name: Tutorials 09 and 11 with lisatools single-walker-fit (amd64)
-            artifact: tutorials-09-11
-            runner: ubuntu-24.04
-            target: small
-            notebooks: tutorials/09_ReadAStore.ipynb tutorials/11_BlocksAndOneWalker.ipynb
-            lisatools: origin/single-walker-fit
     steps:
       - name: Get the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -61,11 +50,6 @@ jobs:
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
           df -h /
-      - name: Use another branch of lisatools
-        if: matrix.lisatools
-        run: |
-          sed -i -E 's|^(lisa-analysis-tools +[^ ]+ +)[^ ]+|\1${{ matrix.lisatools }}|' container/pins.txt
-          grep '^lisa-analysis-tools' container/pins.txt
       - name: Build the image
         run: docker build --target ${{ matrix.target }} -t latw .
       - name: Size of the image
