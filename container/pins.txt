@@ -9,7 +9,7 @@
 # name               repository                                                          commit                                     branch
 GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          b1420641afcf00406a0503fe51733c0c460a309f   tidy
 Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     5275e6043bc5f977ac41e06f2232e8c1cf375ab5   tidy
-lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      0981fa2746e1b9dec125bdccf9e68b8a5445c431   gpu-ready
+lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      664780be35002675e51023722be12ad092c4ec38   trial-newcomer-fixes
 BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     c45450d1fcce86d13be1f93d9e557a0ac7186b19   physics-checks
 GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    12fa78cccbf797b19777fba11cb38729a9186ab5   fd-closed-form
 phentax              https://github.com/asantini29/phentax.git                           2ac7c2b0b79610fb28f214d2a693a1fb96871cb0   main

@@ -20,19 +20,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: day, notebooks: "00a 01 04 07 09 11"}
-          - {name: home, notebooks: "05 06 10 X1 X3 X4 X5 X6 X7 X8"}
-          - {name: long, notebooks: "08 02 03"}
+          - {name: day, notebooks: "00a 01 04 07 09 11", target: small}
+          - {name: home, notebooks: "05 10 X1 X3 X4 X5 X6 X7 X8", target: small}
+          - {name: long, notebooks: "08 02 03", target: small}
+          - {name: sources, notebooks: "06 X2", target: full}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Make room on the disk
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
       - name: Build the image
-        run: docker build -q --target small -t latw .
+        run: docker build -q --target ${{ matrix.target }} -t latw .
       - name: Run
         run: |
           mkdir -m 777 out
-          docker run --rm -v "$PWD/lab:/home/latw/LATW/lab:ro" -v "$PWD/scripts:/home/latw/LATW/scripts:ro" -v "$PWD/out:/home/latw/LATW/out" latw python lab/loud.py ${{ matrix.notebooks }}
+          docker run --rm -v "$PWD/lab:/home/latw/LATW/lab:ro" -v "$PWD/scripts:/home/latw/LATW/scripts:ro" -v "$PWD/out:/home/latw/LATW/out" latw bash -c 'python lab/first_snr.py; python lab/loud.py ${{ matrix.notebooks }}'
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
