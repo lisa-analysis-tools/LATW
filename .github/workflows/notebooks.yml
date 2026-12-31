@@ -25,18 +25,29 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: fits, run: "bash lab/fits.sh", target: small}
+          - {name: pages, run: "bash lab/pages.sh", target: small}
+          - {name: notebooks, run: "python scripts/execute_notebooks.py --go-on --out out", target: full}
+    name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Make room on the disk
+        if: matrix.target == 'full'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
       - name: Build the image
-        run: docker build -q --target small -t latw .
+        run: docker build -q --target ${{ matrix.target }} -t latw .
       - name: Run
         run: |
           mkdir -m 777 out
-          docker run --rm --memory 8g -v "$PWD/lab:/home/latw/LATW/lab:ro" -v "$PWD/scripts:/home/latw/LATW/scripts:ro" -v "$PWD/out:/home/latw/LATW/out" latw bash lab/run.sh
+          docker run --rm -v "$PWD/lab:/home/latw/LATW/lab:ro" -v "$PWD/scripts:/home/latw/LATW/scripts:ro" -v "$PWD/out:/home/latw/LATW/out" latw ${{ matrix.run }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lab
+          name: lab-${{ matrix.name }}
           path: out
