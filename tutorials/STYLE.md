@@ -95,7 +95,7 @@ multiple authors (human or agent) produce one coherent workshop.
 - **Runtime**: 00 <1 min; 01 ≤4 min; 02/03/06 ≤5 min; 04/05 ≤8 min;
   07 ≤10 min; 08 ≤20 min; 09/11 ≤3 min; every X answer notebook ≤10 min. Laptop CPU,
   one kernel at a time, all thread env pinned to 1.
-- **Memory**: 2.5 GB at most, except where an EMRI needs its file (06, X2): the
+- **Memory**: 3 GB at most, except where an EMRI needs its file (06, X2): the
   laptop stays responsive — short Tobs / small WDM grids / low leaf
   counts / short waveforms. Known trap: full-span MBH phentax generation
   OOMs on a laptop; use a short window.
