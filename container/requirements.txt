@@ -26,6 +26,8 @@ cycler==0.12.1
 debugpy==1.8.23
 defusedxml==0.7.1
 diffrax==0.7.0
+domania==3.0.1
+enchilada==0.4.0
 equinox==0.13.2
 executing==2.3.0
 fastjsonschema==2.22.3
@@ -108,6 +110,7 @@ prompt-toolkit==3.0.53
 psutil==7.2.2
 ptyprocess==0.7.0
 pure-eval==0.2.4
+pyarrow==27.0.0
 pycparser==3.12
 pydantic==2.14.4
 pydantic-core==2.50.5
