@@ -23,17 +23,16 @@ concurrency:
 
 jobs:
   lab:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner || 'ubuntu-24.04' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {name: fits1, run: "bash lab/fits.sh 1", target: small}
-          - {name: fits2, run: "bash lab/fits.sh 2", target: small}
-          - {name: fits3, run: "bash lab/fits.sh 3", target: small}
-          - {name: some, run: "python scripts/execute_notebooks.py --go-on --out out tutorials/02_StockGlobalFitsInDepth.ipynb tutorials/03_StockGlobalFitGallery.ipynb tutorials/11_BlocksAndOneWalker.ipynb tutorials/09_ReadAStore.ipynb tutorials/further/answers/X8_MiniGlobalFit-complete.ipynb", target: small}
-          - {name: pages, run: "bash lab/pages.sh", target: small}
+          - {name: all, run: "python scripts/execute_notebooks.py --go-on --out out", target: full}
+          - {name: v1, run: "python scripts/execute_notebooks.py --go-on --out out lab/v/01_faint.ipynb lab/v/01_other.ipynb lab/v/01_noise3.ipynb", target: small}
+          - {name: v2, run: "python scripts/execute_notebooks.py --go-on --out out lab/v/01_blind.ipynb lab/v/01_nogalfor.ipynb lab/v/01_long.ipynb", target: small}
+          - {name: arm, run: "python scripts/execute_notebooks.py --go-on --out out tutorials/00a_InstallCheck.ipynb tutorials/01_GlobalFitQuickstart.ipynb tutorials/09_ReadAStore.ipynb tutorials/11_BlocksAndOneWalker.ipynb", target: small, runner: ubuntu-24.04-arm}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
