@@ -22,12 +22,9 @@ multiple authors (human or agent) produce one coherent workshop.
 ## Notebook skeleton
 
 1. **Cell 1** (markdown): H1 title — `# NN: Title` / `# XN: Title`.
-2. **Cell 2** (markdown): the environment cell. Dev branch = NO Colab
-   support; state that this notebook requires the development stack:
-   ```
-   git clone -b dev https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
-   bash LISAanalysistools/install.sh
-   ```
+2. **Cell 2** (markdown): one or two lines. A link to `INSTALL.md` on GitHub, how long all cells take
+   together, and how much memory they need. No installation commands: they are in one place only.
+   Announce a cell that takes longer than a minute again, right before it.
 3. **Cell 3** (code): thread pins FIRST, then standard imports:
    ```python
    import os
@@ -66,8 +63,12 @@ multiple authors (human or agent) produce one coherent workshop.
 - **Answer cells** carry `# clear` as their first line (whole cell blanked
   for students). For fill-in-the-blank, end just the solution lines with
   `# clear-line` (only those lines are removed).
+- If a later cell uses a name from an answer cell, the task says which name.
 - Discussion prompts are **`### Question`** (or `### Question N`) H3
-  cells — conceptual, often no code, aimed at group discussion.
+  cells — conceptual, often no code, aimed at group discussion. Our answer starts with
+  `*Discussion.*` in the same cell. The student notebook does not get it.
+- An example must not depend on luck: it has to come out the same way with other random numbers
+  and on another processor. Otherwise choose the start, not the seed.
 - Say explicitly when a short chain is NOT converged and what a real run
   would need.
 
@@ -91,10 +92,10 @@ multiple authors (human or agent) produce one coherent workshop.
 
 ## Budgets (checked by `scripts/run_all.sh` at every gate)
 
-- **Runtime**: 00 <1 min; 01 ≤10 min; 02/03/06 ≤5 min; 04/05 ≤8 min;
+- **Runtime**: 00 <1 min; 01 ≤4 min; 02/03/06 ≤5 min; 04/05 ≤8 min;
   07 ≤10 min; 08 ≤20 min; 09/11 ≤3 min; every X answer notebook ≤10 min. Laptop CPU,
   one kernel at a time, all thread env pinned to 1.
-- **Memory**: size every example so peak RSS stays at a few GB and the
+- **Memory**: 3 GB at most, except where an EMRI needs its file (06, X2): the
   laptop stays responsive — short Tobs / small WDM grids / low leaf
   counts / short waveforms. Known trap: full-span MBH phentax generation
   OOMs on a laptop; use a short window.

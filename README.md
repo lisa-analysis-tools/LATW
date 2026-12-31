@@ -1,40 +1,34 @@
-# LISA Analysis Tools Workshop (LATW) — development branch
+# LISA Analysis Tools Workshop (LATW)
 
-This is the **`dev` branch** of LATW: the tutorial series for the
-**development state** of the LISA Analysis Tools stack — the versions
-installed by `LISAanalysistools/install.sh` (GPUBackendTools@spline,
-Eryn@dev, LISAanalysistools@dev, BBHx@dev, GBGPU@dev,
-FastEMRIWaveforms@gpu_backend, phentax).
+Notebooks that teach the analysis of LISA data with the
+[LISA Analysis Tools](https://github.com/lisa-analysis-tools/lisa-analysis-tools): noise and signals, the
+waveforms of the sources, sampling, and a small global fit. You need Python and a little
+gravitational-wave physics, and no GPU.
 
-If you want the workshop tutorials for the **pip-released** packages
-(`pip install lisaanalysistools eryn gbgpu bbhx fastemriwaveforms ...`),
-use the [`main` branch](https://github.com/lisa-analysis-tools/LATW/tree/main)
-instead. That is the branch policy of this repo: `main` ↔ pip releases,
-`dev` ↔ the install.sh development stack (see [CLAUDE.md](CLAUDE.md)).
+**Before the workshop:** follow [INSTALL.md](INSTALL.md) at home, and allow an hour for it. It downloads
+about 1 GB. Then run `tutorials/00a_InstallCheck.ipynb`, which says within a minute whether everything
+works.
 
-## Installation
+This is the `dev` branch, for the development versions of the packages. The
+[`main` branch](https://github.com/lisa-analysis-tools/LATW/tree/main) is for the versions on PyPI
+(`pip install lisaanalysistools ...`).
 
-[INSTALL.md](INSTALL.md) has the commands.
+## In which order
 
-- To follow the workshop, use the container. It works on Linux, macOS and Windows, and you
-  compile nothing.
-- To change the packages, install them from source with `LISAanalysistools/install.sh`. It clones
-  the sibling repos (this one too) side by side, checks out the development branches and
-  installs everything as editable packages.
-
-Then start with `tutorials/00a_InstallCheck.ipynb`. It says within a minute whether everything works.
+If all of this is new to you: `00a`, `04`, `07`, `01`, `09`, `11`, and the exercises `X1`, `X3` and `X6` in
+between. `05` and `06` are about the sources. `02`, `03` and `08` are for people who build a fit of their
+own or change the code. Every notebook says at the top how long it takes and how much memory it needs.
 
 ## The tutorials
 
 **Informational track** (`tutorials/`) — instructive, fully executed;
-each section opens with a TL;DR and one minimal cell, with "Going deeper"
-subsections for pipeline developers:
+each section opens with a TL;DR and one minimal cell. The parts called
+"Going deeper" can wait:
 
 - `00a` Install check: is everything there, and does a tiny global fit run?
-- `00` Setup & Atlas — installation, how to use the tutorials + docs, and
-  a map of the whole ecosystem (what lives where and how to find it).
-- `01` A global fit in four lines — run a small stock global fit, then
-  pull every structured product out of it and see every knob.
+- `00` Setup & Atlas — the packages, what lives where, and how to find it.
+- `01` A first global fit — find a galactic binary in simulated data, look at
+  what comes out, and change the data.
 - `02` Stock global fits in depth — data processors, settings, recipes,
   and writing your own Move-level module.
 - `03` Stock global fit gallery — a deep demo of every stock fit.
@@ -62,7 +56,8 @@ to do a real research project on LISA data analysis, you should generally
 understand and be able to work through these tutorials.
 
 - `X1` Sensitivity, SNR, inner products & likelihoods
-- `X2` EMRIs + response/TDI (ends with a standalone EMRI MCMC)
+- `X2` EMRIs + response/TDI (ends with a standalone EMRI MCMC; needs a file of
+  5.1 GB, and `X6` first)
 - `X3` Fixed-dimensional MCMC with Eryn
 - `X4` MBHBs & MCMC (with heterodyned/fast likelihoods)
 - `X5` RJMCMC with Eryn

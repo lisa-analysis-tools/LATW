@@ -9,12 +9,16 @@ This script writes the student version of each to::
 
     tutorials/further/<Name>.ipynb
 
-Markers (in answer-notebook code cells):
+Markers in the answer notebooks:
 
-* a line containing ``# clear``       -> the WHOLE cell is blanked in the
-  student copy (consecutive blanked cells are collapsed to one);
-* a line ending with ``# clear-line`` -> only that line is removed
-  (fill-in-the-blank; the surrounding scaffolding survives).
+* a line containing ``# clear``       -> the WHOLE cell becomes "# your code here"
+  in the student copy (consecutive ones are collapsed to one);
+* a line ending with ``# clear-line`` -> "# your code here" takes the place of that
+  line and of the ones like it that follow (fill-in-the-blank);
+* ``*Discussion.*`` in a text cell    -> the rest of the cell is removed: the
+  student copy keeps the question and not our answer.
+
+The student copies lie one folder higher, so ``../../`` in a link becomes ``../``.
 
 Output policy: the ANSWER notebooks keep their executed outputs (the Sphinx
 docs import renders them with ``nbsphinx_execute = "never"``); the STUDENT
@@ -42,24 +46,40 @@ SUFFIX = "-complete.ipynb"
 
 CLEAR = "# clear"
 CLEAR_LINE = "# clear-line"
+DISCUSSION = "*Discussion.*"
+TO_FILL = "# your code here"
+
+
+def lines_of(cell):
+    source = cell.get("source", [])
+    return source.splitlines(keepends=True) if isinstance(source, str) else source
 
 
 def strip_cell(cell):
     """Return (student_cell, blanked_flag) for one answer cell."""
-    if cell.get("cell_type") != "code":
-        return cell, False
     cell = dict(cell)
+    if cell.get("cell_type") != "code":
+        text = "".join(lines_of(cell)).replace("](../../", "](../")
+        text = text.split(DISCUSSION)[0].rstrip("\n")
+        cell["source"] = text.splitlines(keepends=True)
+        return cell, False
     cell["outputs"] = []
     cell["execution_count"] = None
-    source = cell.get("source", [])
-    if isinstance(source, str):
-        source = source.splitlines(keepends=True)
+    source = lines_of(cell)
     if any(CLEAR in line and CLEAR_LINE not in line for line in source):
-        cell["source"] = ["\n"]
+        cell["source"] = [TO_FILL]
         return cell, True
-    cell["source"] = [
-        line for line in source if not line.rstrip().endswith(CLEAR_LINE)
-    ]
+    kept, filling = [], False
+    for line in source:
+        if line.rstrip().endswith(CLEAR_LINE):
+            if not filling:
+                indent = line[: len(line) - len(line.lstrip())]
+                kept.append(f"{indent}{TO_FILL}\n")
+            filling = True
+        else:
+            kept.append(line)
+            filling = False
+    cell["source"] = kept
     return cell, False
 
 

@@ -3,14 +3,14 @@
 # To move to newer code, change a commit here and build the image again. Nothing
 # else names a commit. The branch is only a note that says where the commit is.
 #
-# lisa-analysis-tools is on a branch with an open pull request, because tutorial 10
-# needs lisatools.sampling.joint. Move it to `dev` once that branch is merged.
+# These branches hold all open pull requests together, and were tested together. When the pull
+# requests are merged, move to `dev` (GPUBackendTools: `spline`).
 #
 # name               repository                                                          commit                                     branch
-GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          7221c7d46c374e1412d022d1cd258c6d11f576c0   spline
-Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     5d2f24c48279634014db8b460115b34cac029b39   dev
-lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      c6b664dc85d61893a7d10fba012ac44304d2419f   include-prs
-BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     3673c2cd6a476a09d9205690abe0e096c8efcd31   dev
-GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    53c21b18a074d550b5606138195a16c9a7dd9c2d   dev
+GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          b1420641afcf00406a0503fe51733c0c460a309f   tidy
+Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     5275e6043bc5f977ac41e06f2232e8c1cf375ab5   tidy
+lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      0981fa2746e1b9dec125bdccf9e68b8a5445c431   gpu-ready
+BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     c45450d1fcce86d13be1f93d9e557a0ac7186b19   physics-checks
+GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    12fa78cccbf797b19777fba11cb38729a9186ab5   fd-closed-form
 phentax              https://github.com/asantini29/phentax.git                           2ac7c2b0b79610fb28f214d2a693a1fb96871cb0   main
 FastEMRIWaveforms    https://github.com/lisa-analysis-tools/FastEMRIWaveforms.git        cc6405091f6070dc5296f450b02b2804410e4824   milestone-aspen
