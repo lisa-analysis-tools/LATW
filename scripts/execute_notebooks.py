@@ -16,6 +16,7 @@ results.csv. The exit code is 1 if a notebook stopped.
 import argparse
 import csv
 import os
+import pkgutil
 import re
 import signal
 import subprocess
@@ -25,11 +26,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Notebooks that need a function of lisatools which the version in container/pins.txt may
-# not have yet: the function, and the pull request that adds it. They run as soon as it is
-# there. Remove the entry once the pin has moved past that pull request.
+# Notebooks that need a part of lisatools which the version in container/pins.txt may not
+# have yet: its name, and the pull request that adds it. They run as soon as it is there.
+# Remove the entry once the pin has moved past that pull request.
 NEEDS = {
-    "09_ReadAStore.ipynb": ("open_store", "lisa-analysis-tools #116"),
+    "09_ReadAStore.ipynb": ("lisatools.open_store", "lisa-analysis-tools #116"),
+    "11_BlocksAndOneWalker.ipynb": (
+        "lisatools.globalfit.singlewalker", "lisa-analysis-tools #126"),
 }
 
 
@@ -37,10 +40,12 @@ def why_not(name):
     """Why this notebook cannot run with the installed lisatools; empty if it can."""
     if name not in NEEDS:
         return ""
-    import lisatools
-
-    function, source = NEEDS[name]
-    return "" if hasattr(lisatools, function) else f"needs lisatools.{function} ({source})"
+    needed, source = NEEDS[name]
+    try:
+        pkgutil.resolve_name(needed)
+        return ""
+    except AttributeError:
+        return f"needs {needed} ({source})"
 
 
 def all_notebooks():
