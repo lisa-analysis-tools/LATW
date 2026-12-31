@@ -63,7 +63,7 @@ def where_it_stopped(cells):
     return failed[0] if failed else started[-1] if started else None
 
 
-def execute(source, target, minutes):
+def execute(source, target, minutes, go_on=False):
     """Run one notebook in this process and write it, also if a cell fails."""
     import nbformat
     from nbclient import NotebookClient
@@ -75,12 +75,18 @@ def execute(source, target, minutes):
     for cell in notebook.cells:
         if cell.cell_type == "code":
             cell.outputs, cell.execution_count = [], None
-    client = NotebookClient(notebook, resources={"metadata": {"path": str(source.parent)}})
+    client = NotebookClient(notebook, allow_errors=go_on, resources={"metadata": {"path": str(source.parent)}})
     signal.signal(signal.SIGALRM, out_of_time)
     signal.alarm(max(1, round(60 * minutes)))
     try:
         client.execute()
-        return 0
+        bad = [(i, o) for i, c in enumerate(notebook.cells) if c.cell_type == "code"
+               for o in c.outputs if o.output_type == "error"]
+        for i, o in bad:
+            print(f"error in cell {i}: {o.ename}: {str(o.evalue)[:300]}")
+        if bad:
+            print(f"cell {bad[0][0]}: {len(bad)} cells with an error, first {bad[0][1].ename}")
+        return int(bool(bad))
     except Exception as error:
         lines = re.sub(r"\x1b\[[0-9;]*m", "", str(error)).strip().splitlines() or [""]
         print(f"cell {where_it_stopped(notebook.cells)}: {type(error).__name__}: {lines[-1]}")
@@ -90,13 +96,13 @@ def execute(source, target, minutes):
         nbformat.write(notebook, target)
 
 
-def run(source, out, minutes):
+def run(source, out, minutes, go_on=False):
     """Run one notebook in a child process. Returns result, minutes, peak GB and message."""
     log = out / f"{source.stem}.log"
     start = time.monotonic()
     with open(log, "w") as stream:
         child = subprocess.Popen(
-            [sys.executable, __file__, "--child", "--minutes", str(minutes), "--out", str(out),
+            [sys.executable, __file__, "--child", *["--go-on"] * go_on, "--minutes", str(minutes), "--out", str(out),
              str(source)],
             stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
         while not (done := os.wait4(child.pid, os.WNOHANG))[0]:
@@ -137,12 +143,13 @@ def main():
     parser.add_argument("--minutes", type=float, default=30,
                         help="time limit for one notebook (default: 30)")
     parser.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--go-on", action="store_true", help="go on after a cell with an error")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     out = args.out.resolve()
     notebooks = [path.resolve() for path in args.notebooks or all_notebooks()]
     if args.child:
-        return execute(notebooks[0], out / notebooks[0].name, args.minutes)
+        return execute(notebooks[0], out / notebooks[0].name, args.minutes, args.go_on)
 
     rows = []
     for source in notebooks:
@@ -150,7 +157,7 @@ def main():
             row = ("not run", 0.0, 0.0, reason)
         else:
             print(f"{time.strftime('%H:%M:%S')} {source.stem}", flush=True)
-            row = run(source, out, args.minutes)
+            row = run(source, out, args.minutes, args.go_on)
         rows.append((source.stem, *row))
         print("         {}, {:.1f} min, {:.1f} GB {}".format(*row), flush=True)
         write_tables(rows, out)  # each time, so that a job that is cancelled leaves a table
