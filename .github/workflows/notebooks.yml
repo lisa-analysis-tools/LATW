@@ -20,8 +20,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: no-gpu-a, notebooks: "00a 01 03 09 11 X8", target: small}
-          - {name: no-gpu-b, notebooks: "02 04 05 08 10 X1 X4 X6 X7", target: small}
+          - {name: no-gpu-a, run: "python lab/loud.py 00a 01 03 09 11 X8", target: small}
+          - {name: no-gpu-b, run: "python lab/loud.py 02 08 X6", target: small}
+          - {name: no-gpu-all, run: "python lab/all_sources.py", target: small}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +34,7 @@ jobs:
       - name: Run
         run: |
           mkdir -m 777 out
-          docker run --rm -v "$PWD/lab:/home/latw/LATW/lab:ro" -v "$PWD/scripts:/home/latw/LATW/scripts:ro" -v "$PWD/out:/home/latw/LATW/out" -e PYTHONPATH=/home/latw/LATW/lab/no_gpu latw bash -c 'python lab/first_snr.py; python lab/loud.py ${{ matrix.notebooks }}'
+          docker run --rm -v "$PWD/lab:/home/latw/LATW/lab:ro" -v "$PWD/scripts:/home/latw/LATW/scripts:ro" -v "$PWD/out:/home/latw/LATW/out" -e PYTHONPATH=/home/latw/LATW/lab/no_gpu latw ${{ matrix.run }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
