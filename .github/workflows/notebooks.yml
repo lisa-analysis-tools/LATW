@@ -30,8 +30,8 @@ jobs:
       matrix:
         include:
           - {name: faint-other, run: "bash lab/variants.sh faint other", target: small}
-          - {name: noise3-blind, run: "bash lab/variants.sh noise3 blind", target: small}
-          - {name: nogalfor-long, run: "bash lab/variants.sh nogalfor long", target: small}
+          - {name: noise3-blind, run: "bash lab/variants.sh noise3 blind default", target: small}
+          - {name: foreground-long, run: "bash lab/variants.sh foreground long", target: small}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
