@@ -37,8 +37,8 @@ from lisatools.sources.gb import GBXYZTDIWaveform
 
 N, DT = 256 * 256, 5.0                            # number of samples, and seconds between them
 TOBS = N * DT                                     # 3.8 days
-# The frequencies of the Fourier transform. LISA measures between about 0.1 mHz and 0.1 Hz
-GRID = FDSettings(N=N // 2 + 1, df=1 / TOBS, min_freq=1e-4, max_freq=2.5e-2, force_backend="cpu")
+# The frequencies of the Fourier transform
+GRID = FDSettings(N=N // 2 + 1, df=1 / TOBS, force_backend="cpu")
 
 # A coarse grid of the orbits saves memory
 orbits = EqualArmlengthOrbits(dt=600.0, linear_interp_setup=False, force_backend="cpu")
@@ -65,19 +65,22 @@ signal = binary(*TRUTH)
 print(signal.arr.shape)                           # (3 channels, frequencies)
 ```
 
-The *signal-to-noise ratio* (SNR) says how clearly LISA sees it:
+The *signal-to-noise ratio* (SNR) says how clearly LISA sees it. We compute it between 0.1 and 25 mHz. At
+the very lowest frequencies the noise model goes to zero, and a tiny part of the signal would look like
+a huge SNR there.
 
 ```python
 from lisatools.analysiscontainer import AnalysisContainer
 from lisatools.sensitivity import XYZ2SensitivityMatrix
 
-noise = XYZ2SensitivityMatrix(GRID, model="scirdv1")      # the noise of X, Y, Z and their correlations
-print(f"SNR = {AnalysisContainer(signal, noise).snr():.0f}")
+BAND = FDSettings(N=N // 2 + 1, df=1 / TOBS, min_freq=1e-4, max_freq=2.5e-2, force_backend="cpu")
+in_band = signal.transform(BAND)
+noise = XYZ2SensitivityMatrix(BAND, model="scirdv1")      # the noise of X, Y, Z and their correlations
+print(f"SNR = {AnalysisContainer(in_band, noise).snr():.0f}")
 ```
 
 It prints `SNR = 31`. This binary is far louder than a typical one, so that four days of data are
-enough. (Always leave out the lowest frequencies, as `min_freq` does here. The noise model goes to zero
-there, and a tiny part of the signal would look like a huge SNR.)
+enough.
 
 An `AnalysisContainer` holds one set of data with its noise. It also gives likelihoods and inner
 products. Here is what it compares, for channel X:
@@ -85,12 +88,12 @@ products. Here is what it compares, for channel X:
 ```python
 from lisatools.sensitivity import X2TDISens
 
-noise_x = get_sensitivity(GRID.f_arr, sens_fn=X2TDISens, model="scirdv1", return_type="ASD")
-signal_x = 2 * np.abs(signal.arr[0]) * np.sqrt(GRID.df)
+noise_x = get_sensitivity(BAND.f_arr, sens_fn=X2TDISens, model="scirdv1", return_type="ASD")
+signal_x = 2 * np.abs(in_band.arr[0]) * np.sqrt(BAND.df)
 
 plt.figure(figsize=(6, 3.5))
-plt.loglog(GRID.f_arr, noise_x, color="0.5", label="noise")
-plt.loglog(GRID.f_arr, np.where(signal_x > 0, signal_x, np.nan), lw=2, label="binary")
+plt.loglog(BAND.f_arr, noise_x, color="0.5", label="noise")
+plt.loglog(BAND.f_arr, np.where(signal_x > 0, signal_x, np.nan), lw=2, label="binary")
 plt.ylim(1e-23, 1e-18)
 plt.xlabel("frequency [Hz]")
 plt.ylabel(r"channel X [1/$\sqrt{\mathrm{Hz}}$]")

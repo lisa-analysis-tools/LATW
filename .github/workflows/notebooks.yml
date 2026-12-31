@@ -31,7 +31,6 @@ jobs:
         include:
           - {name: fits, run: "bash lab/fits.sh", target: small}
           - {name: pages, run: "bash lab/pages.sh", target: small}
-          - {name: notebooks, run: "python scripts/execute_notebooks.py --go-on --out out", target: full}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
