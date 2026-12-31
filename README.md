@@ -51,6 +51,10 @@ subsections for pipeline developers:
   `lisatools.open_store`, on a small synthetic fit.
 - `10` Joint light-curve and gravitational-wave fit of one binary (contributed
   by Michael Coughlin; it runs with a small eclipse model, or with `lcurve_rs`)
+- `11` Blocks that take turns — write a galactic binary and the noise as two
+  small classes and fit them together, in a test fit with one walker. Why one
+  walker is not enough for a result, and how a block written for
+  [enchilada](https://github.com/nsgs-analysis-center/enchilada) runs here.
 
 **Exercise track** (`tutorials/further/`) — the workshop series proper
 (Tasks + Questions; answers in `further/answers/`). Baseline: if you want

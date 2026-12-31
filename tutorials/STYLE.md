@@ -5,7 +5,7 @@ multiple authors (human or agent) produce one coherent workshop.
 
 ## The two tiers
 
-- **Informational** (`tutorials/NN_Name.ipynb`, `00`–`10`): purely
+- **Informational** (`tutorials/NN_Name.ipynb`, `00`–`11`): purely
   instructive, no exercises. Committed WITH executed outputs (the lisatools
   Sphinx docs import them with `nbsphinx_execute = "never"`). One exception:
   `00a_InstallCheck.ipynb` is committed without outputs, because its results
@@ -92,7 +92,7 @@ multiple authors (human or agent) produce one coherent workshop.
 ## Budgets (checked by `scripts/run_all.sh` at every gate)
 
 - **Runtime**: 00 <1 min; 01 ≤10 min; 02/03/06 ≤5 min; 04/05 ≤8 min;
-  07 ≤10 min; 08 ≤20 min; 09 ≤3 min; every X answer notebook ≤10 min. Laptop CPU,
+  07 ≤10 min; 08 ≤20 min; 09/11 ≤3 min; every X answer notebook ≤10 min. Laptop CPU,
   one kernel at a time, all thread env pinned to 1.
 - **Memory**: size every example so peak RSS stays at a few GB and the
   laptop stays responsive — short Tobs / small WDM grids / low leaf
