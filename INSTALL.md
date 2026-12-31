@@ -10,8 +10,8 @@ A container is a small Linux system in a box. The program that runs it is called
 
 ## The container
 
-You need about 10 GB of free disk space, and 8 GB of memory that Docker may use. With 5 GB,
-everything runs except tutorial 02, which needs 7 GB.
+You need about 6 GB of free disk space, and 4 GB of memory that Docker may use. Do steps 1 to 4
+before the workshop: many people who download at the same time are too much for its network.
 
 ### 1. Install Docker
 
@@ -29,7 +29,8 @@ It worked if you read `Hello from Docker!`.
 
 ### 2. Build the image
 
-This downloads about 1 GB and compiles seven packages. You do it once.
+This downloads about 1 GB and compiles seven packages. It takes 3 minutes on a machine with four fast
+processor cores. A laptop can take much longer. You do it once.
 
 ```
 docker build -t latw:small --target small "https://github.com/lisa-analysis-tools/LATW.git#dev"
@@ -65,18 +66,18 @@ docker volume rm latw
 ### The tutorials with EMRIs
 
 Extreme mass-ratio inspirals need a file of 5.1 GB, and all of it is loaded into memory. So the
-image above leaves it out, and the EMRI cells of tutorials 03 and 06 and of exercise X2 stop with
-the message that the file was not found. You can read their results on GitHub.
+image above leaves it out. The EMRI cell of tutorial 06 and exercise X2 stop with the message that a
+file `ZNAmps_l10_m10_n55_DS2Outer.h5` is not found. Go on with the next section; the results are on
+GitHub.
 
-With this file, tutorial 03 takes 13 GB of memory, 06 takes 8 GB, and exercise X2 takes 7 GB. If
-your computer has more than 16 GB, you can build the image with the file. Leave out `:small` and the target, here and
-in step 3:
+With this file, 06 and X2 take 8 GB of memory. If your computer has 16 GB or more, you can build the
+image with it. Leave out `:small` and the target, here and in step 3:
 
 ```
 docker build -t latw "https://github.com/lisa-analysis-tools/LATW.git#dev"
 ```
 
-Allow Docker to use 14 GB of memory (next section).
+Allow Docker to use 10 GB of memory (next section).
 
 ### If something goes wrong
 
@@ -85,7 +86,7 @@ Allow Docker to use 14 GB of memory (next section).
 | `Cannot connect to the Docker daemon` | Start Docker Desktop. On Linux: `sudo systemctl start docker` |
 | `permission denied` on Linux | Put `sudo` before `docker` |
 | `port is already allocated` | Write `-p 127.0.0.1:8889:8888` in step 3, and use 8889 in the address |
-| `The kernel appears to have died` | Not enough memory. macOS: Docker Desktop, *Settings*, *Resources*. Windows: see below |
+| `The kernel appears to have died` | Not enough memory. First close the notebooks that you no longer need: menu *Kernel*, *Shut Down All Kernels*. Then give Docker more: on macOS in Docker Desktop, *Settings*, *Resources*; on Windows see below |
 | `no space left on device` | `docker system prune` removes what Docker no longer uses |
 
 On Windows, WSL2 sets the memory limit. Put these two lines into the file `.wslconfig` in your user
@@ -93,7 +94,7 @@ folder, run `wsl --shutdown`, and start Docker Desktop again:
 
 ```
 [wsl2]
-memory=8GB
+memory=6GB
 ```
 
 ## From source
@@ -116,9 +117,9 @@ GBGPU_WITH_SHAREDMEM=ON bash LISAanalysistools/install.sh
 pip install chainconsumer "enchilada>=0.4,<0.5"
 ```
 
-`install.sh` clones the other packages next to these two, and compiles all of them. It worked if it
-ends with `==> done`. `GBGPU_WITH_SHAREDMEM=ON` adds the kernels that tutorials 04, 06, 10, 11, X1 and
-X6 use.
+`install.sh` clones the other packages next to these two, and compiles all of them. It downloads 1 GB,
+and takes about as long as step 2 above. It worked if it ends with `==> done`.
+`GBGPU_WITH_SHAREDMEM=ON` adds the kernels that tutorials 04, 06, 10, 11, X1 and X6 use.
 
 Now open the install check, and run all its cells:
 
