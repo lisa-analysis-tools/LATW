@@ -74,7 +74,7 @@ from lisatools.analysiscontainer import AnalysisContainer
 from lisatools.sensitivity import XYZ2SensitivityMatrix
 
 BAND = FDSettings(N=N // 2 + 1, df=1 / TOBS, min_freq=1e-4, max_freq=2.5e-2, force_backend="cpu")
-in_band = signal.transform(BAND)
+in_band = FDSignal(signal.arr, BAND)                      # keeps the frequencies of BAND
 noise = XYZ2SensitivityMatrix(BAND, model="scirdv1")      # the noise of X, Y, Z and their correlations
 print(f"SNR = {AnalysisContainer(in_band, noise).snr():.0f}")
 ```

@@ -24,7 +24,7 @@ np.random.seed(g("seed", 1))
 t = time.time()
 fit = erebor.noise_only_lite(data_mode="synthetic", file_store_dir=name, base_file_name="first", make_diagnostic_plots=False)
 fit.general.nf, fit.general.nt, fit.general.dt = NF, NT, DT
-fit.general.min_freq = 5e-4
+fit.general.min_freq, fit.general.max_freq = g("lo", 5e-4), g("hi", 8e-3)
 fit.general.orbits = fit.general.gpu_orbits = orbits
 fit.general.unequal_arm = False
 fit.psd.log_sampling = True
@@ -49,3 +49,5 @@ ll = run.log_like(); print(ll.iloc[:: max(1, NIT // 12)].round(1).to_string())
 p = run["binary"].samples().pivot(index="iteration", columns="walker", values="f_mhz"); print((1e6 * (p.iloc[:: max(1, NIT // 12)] - 4)).round(1).to_string())
 print(run["binary"].samples(discard=NIT // 2).groupby("walker")[["log10_amp", "f_mhz", "phase"]].agg(["mean", "std"]).round(6).to_string())
 print(run["psd"].samples(discard=NIT // 2, basis="physical").groupby("walker")[["Soms_d", "Sa_a"]].agg(["mean", "std"]).to_string())
+if "galfor" in run:
+    print(run["galfor"].samples(discard=NIT // 2, basis="physical").describe().to_string())

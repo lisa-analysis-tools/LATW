@@ -29,7 +29,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: fits, run: "bash lab/fits.sh", target: small}
+          - {name: fits1, run: "bash lab/fits.sh 1", target: small}
+          - {name: fits2, run: "bash lab/fits.sh 2", target: small}
+          - {name: fits3, run: "bash lab/fits.sh 3", target: small}
+          - {name: some, run: "python scripts/execute_notebooks.py --go-on --out out tutorials/02_StockGlobalFitsInDepth.ipynb tutorials/03_StockGlobalFitGallery.ipynb tutorials/11_BlocksAndOneWalker.ipynb tutorials/09_ReadAStore.ipynb tutorials/further/answers/X8_MiniGlobalFit-complete.ipynb", target: small}
           - {name: pages, run: "bash lab/pages.sh", target: small}
     name: ${{ matrix.name }}
     steps:
