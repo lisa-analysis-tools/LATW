@@ -1,0 +1,196 @@
+# Builds the workshop image for both kinds of processor, looks at what is inside, and runs the
+# notebooks in it. Only if asked, and only after that, it puts the image into GitHub's registry.
+#
+# Only a person starts it, with one of these (BRANCH is the branch to build from):
+#
+#   gh workflow run container-image.yml --ref BRANCH
+#       Checks. Nothing leaves GitHub's machines but a copy for you to look at, for three days.
+#   gh workflow run container-image.yml --ref BRANCH -f action=publish -f state=preview-2026-12-31
+#       The same, then the image goes online under this name. A name is used only once.
+#   gh workflow run container-image.yml --ref BRANCH -f action=workshop -f state=preview-2026-12-31
+#       Loads the image with this name from the registry, without a login, and runs the
+#       notebooks in it. Then `workshop`, the name that participants use, points to it.
+#
+# As long as this file is not on the default branch, GitHub shows no button for it.
+name: Container image
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options: [check, publish, workshop]
+        default: check
+      state:
+        description: The name of this state, for example preview-2026-12-31
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-image-${{ github.ref }}
+
+defaults:
+  run:
+    shell: bash # stops also if a command before a pipe fails
+
+env:
+  IMAGE: ghcr.io/lisa-analysis-tools/latw
+  ACTION: ${{ inputs.action }}
+  STATE: ${{ inputs.state }}
+
+jobs:
+  image:
+    name: Image and notebooks (${{ matrix.arch }})
+    if: github.repository == 'lisa-analysis-tools/LATW'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Check the name of the state
+        if: inputs.action == 'publish' || inputs.action == 'workshop'
+        run: |
+          [[ "$STATE" =~ ^[a-z]+-20[0-9]{2}-[0-9]{2}-[0-9]{2}[a-z]?$ ]] ||
+            { echo "::error::The state needs a name like preview-2026-12-31"; exit 1; }
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        if: inputs.action != 'workshop'
+        run: |
+          docker build --target small -t latw \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.version="${STATE:-check}" \
+            --label org.opencontainers.image.created="$(date -u +%Y-%m-%dT%H:%M:%SZ)" .
+      - name: Load the image from the registry, without a login
+        if: inputs.action == 'workshop'
+        run: |
+          docker pull "$IMAGE:$STATE"
+          docker tag "$IMAGE:$STATE" latw
+      - name: Look at what is inside
+        run: |
+          docker save latw | gzip > "latw-${{ matrix.arch }}.tar.gz"
+          {
+            echo '```'
+            docker image inspect latw --format '{{.Architecture}}, {{.Size}} bytes on the disk'
+            stat --format '%s bytes to download' latw-*.tar.gz
+            python3 -I scripts/check_image.py latw-*.tar.gz
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Start it as the installation guide says
+        # JupyterLab answers, and a file that somebody makes is there after a restart.
+        run: |
+          start() {
+            docker run --rm -d --name lab -p 127.0.0.1:8888:8888 -v latw:/home/latw/LATW latw
+            for _ in $(seq 60); do
+              address=$(docker logs lab 2>&1 | grep -o 'http://127.0.0.1:8888/lab?token=[0-9a-f]*' | tail -1) &&
+                [ -n "$address" ] &&
+                curl -fsS -o /dev/null "$address" && return
+              sleep 1
+            done
+            docker logs lab; return 1
+          }
+          start
+          docker exec lab cp tutorials/00a_InstallCheck.ipynb my-copy.ipynb
+          docker stop lab
+          until ! docker container inspect lab >/dev/null 2>&1; do sleep 1; done
+          start
+          docker exec lab ls -l my-copy.ipynb tutorials/00a_InstallCheck.ipynb
+          docker stop lab
+      - name: Execute the notebooks
+        # Without 06 and X2: an EMRI needs the file of 5.1 GB, which is not in this image.
+        run: |
+          mkdir -m 777 executed
+          docker run --rm \
+            -v "$PWD/scripts:/home/latw/LATW/scripts:ro" \
+            -v "$PWD/executed:/home/latw/LATW/executed" \
+            latw bash -c 'python scripts/execute_notebooks.py --minutes 30 $(
+              ls tutorials/[0-9]*.ipynb tutorials/further/answers/*-complete.ipynb |
+              grep -v -e /06_ -e /X2_)'
+      - name: Show the table
+        if: always()
+        run: cat executed/results.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the image
+        if: inputs.action != 'workshop'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: latw-${{ matrix.arch }}
+          path: latw-${{ matrix.arch }}.tar.gz
+          compression-level: 0
+          retention-days: 3
+
+  # The image that was checked above goes online, not a second build of it. This job runs
+  # nothing from the image and nothing from the repository.
+  publish:
+    name: Publish
+    needs: image
+    if: >-
+      github.repository == 'lisa-analysis-tools/LATW' &&
+      github.event_name == 'workflow_dispatch' && inputs.action == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      packages: write
+    steps:
+      - name: Get the images of the jobs above
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: latw-*
+          merge-multiple: true
+      - name: Log in
+        env:
+          TOKEN: ${{ github.token }}
+        run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+      - name: Publish under the name of the state
+        run: |
+          if docker buildx imagetools inspect "$IMAGE:$STATE" >/dev/null 2>&1; then
+            echo "::error::$IMAGE:$STATE exists. Take another name."; exit 1
+          fi
+          for arch in amd64 arm64; do
+            docker load -i "latw-$arch.tar.gz"
+            docker tag latw "$IMAGE:$STATE-$arch"
+            docker push "$IMAGE:$STATE-$arch"
+          done
+          docker buildx imagetools create -t "$IMAGE:$STATE" \
+            "$IMAGE:$STATE-amd64" "$IMAGE:$STATE-arm64"
+          docker buildx imagetools inspect "$IMAGE:$STATE" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Can everybody load it?
+        run: |
+          docker logout ghcr.io
+          if docker buildx imagetools inspect "$IMAGE:$STATE" >/dev/null; then
+            echo "Everybody can load it: \`docker pull $IMAGE:$STATE\`"
+          else
+            echo "Only members can load it. An owner of the organisation opens" \
+              "https://github.com/orgs/lisa-analysis-tools/packages/container/latw/settings and" \
+              "chooses *Change visibility*, *Public*. This cannot be undone."
+          fi | tee -a "$GITHUB_STEP_SUMMARY"
+
+  workshop:
+    name: The name for participants
+    needs: image
+    if: >-
+      github.repository == 'lisa-analysis-tools/LATW' &&
+      github.event_name == 'workflow_dispatch' && inputs.action == 'workshop'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    steps:
+      - name: Log in
+        env:
+          TOKEN: ${{ github.token }}
+        run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+      - name: Point `workshop` to this state
+        run: |
+          docker buildx imagetools create -t "$IMAGE:workshop" "$IMAGE:$STATE"
+          docker buildx imagetools inspect "$IMAGE:workshop" | tee -a "$GITHUB_STEP_SUMMARY"
