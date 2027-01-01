@@ -4,7 +4,8 @@
 # Only a person starts it, with one of these (BRANCH is the branch to build from):
 #
 #   gh workflow run container-image.yml --ref BRANCH
-#       Checks. Nothing leaves GitHub's machines but a copy for you to look at, for three days.
+#       Checks. The registry is not touched. The image is kept with the run for three days, where
+#       everybody with a GitHub account can download it.
 #   gh workflow run container-image.yml --ref BRANCH -f action=publish -f state=preview-2026-12-31
 #       The same, then the image goes online under this name. A name is used only once.
 #   gh workflow run container-image.yml --ref BRANCH -f action=workshop -f state=preview-2026-12-31
