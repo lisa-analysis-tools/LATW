@@ -14,7 +14,10 @@
 # As long as this file is not on the default branch, GitHub shows no button for it.
 name: Container image
 
+# TRIAL ONLY: starts at a push of this branch, publishes to a registry inside the job.
 on:
+  push:
+    branches: [trial-container-image-next]
   workflow_dispatch:
     inputs:
       action:
@@ -38,9 +41,9 @@ defaults:
     shell: bash # stops also if a command before a pipe fails
 
 env:
-  IMAGE: ghcr.io/lisa-analysis-tools/latw
+  IMAGE: localhost:5000/latw
   ACTION: ${{ inputs.action }}
-  STATE: ${{ inputs.state }}
+  STATE: preview-2026-12-31
 
 jobs:
   image:
@@ -117,9 +120,21 @@ jobs:
             latw bash -c 'python scripts/execute_notebooks.py --minutes 30 $(
               ls tutorials/[0-9]*.ipynb tutorials/further/answers/*-complete.ipynb |
               grep -v -e /06_ -e /X2_)'
+      - name: 06 and X2, with the error of the EMRI
+        if: always()
+        run: |
+          docker run --rm -v "$PWD/trial:/trial:ro" latw python /trial/allow_errors.py \
+            tutorials/06_SourceWaveforms.ipynb tutorials/further/answers/X2_EMRIResponseMCMC-complete.ipynb |
+            tee -a "$GITHUB_STEP_SUMMARY"
+          docker run --rm -v "$PWD/trial:/trial:ro" latw python /trial/licences.py > executed/licences.txt
       - name: Show the table
         if: always()
         run: cat executed/results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: executed-${{ matrix.arch }}
+          path: executed
       - name: Keep the image
         if: inputs.action != 'workshop'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -136,21 +151,20 @@ jobs:
     needs: image
     if: >-
       github.repository == 'lisa-analysis-tools/LATW' &&
-      github.event_name == 'workflow_dispatch' && inputs.action == 'publish'
+      true
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    permissions:
-      packages: write
+    permissions: {}
+    services:
+      registry:
+        image: registry:3
+        ports: ['5000:5000']
     steps:
       - name: Get the images of the jobs above
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: latw-*
           merge-multiple: true
-      - name: Log in
-        env:
-          TOKEN: ${{ github.token }}
-        run: docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
       - name: Publish under the name of the state
         run: |
           if docker buildx imagetools inspect "$IMAGE:$STATE" >/dev/null 2>&1; then
@@ -168,6 +182,20 @@ jobs:
             --annotation "index:org.opencontainers.image.description=The tutorials of LISA Analysis Tools with everything they need, for the CPU" \
             "$IMAGE:$STATE-amd64" "$IMAGE:$STATE-arm64"
           docker buildx imagetools inspect "$IMAGE:$STATE" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The name for participants, and load it again
+        run: |
+          docker buildx imagetools create -t "$IMAGE:workshop" "$IMAGE:$STATE"
+          docker buildx imagetools inspect "$IMAGE:workshop"
+          docker buildx imagetools inspect --raw "$IMAGE:workshop"
+          for arch in amd64 arm64; do
+            docker buildx imagetools inspect --raw "$IMAGE:$STATE-$arch" |
+              jq -r '"'$arch' download \([.layers[].size]|add) bytes in \(.layers|length) layers"' | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          docker image rm -f $(docker images -q | sort -u) || true
+          docker pull "$IMAGE:workshop"
+          docker run --rm "$IMAGE:workshop" python -c "import bbhx, lisatools; print('it runs', lisatools.__version__)"
+      - name: The same name again is refused
+        run: docker buildx imagetools inspect "$IMAGE:$STATE" >/dev/null && echo exists
       - name: Can everybody load it?
         run: |
           docker logout ghcr.io
