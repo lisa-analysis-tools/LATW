@@ -5,6 +5,7 @@
 #
 # What is inside: container/pins.txt          the commits of the LISA packages
 #                 container/requirements.txt  everything from PyPI
+#                 container/NOTICE.md         the licences
 # How to use it:  INSTALL.md
 #
 # It builds for linux/amd64 and linux/arm64. No measured or simulated LISA data set is
@@ -30,7 +31,8 @@ RUN pip install --no-deps -r /container/requirements.txt \
 COPY container/pins.txt container/build_family.sh /container/
 RUN bash /container/build_family.sh /src \
     && pip uninstall -y -r /container/build-tools.txt \
-    && pip check
+    && pip check \
+    && git -C /src/BBHx archive --prefix=BBHx/ -o /BBHx-source.tar.gz HEAD
 
 # ---- the image without the large EMRI file ----
 FROM ${PYTHON_IMAGE} AS small
@@ -42,6 +44,13 @@ RUN apt-get update \
     && install -d -o latw -g latw /home/latw/LATW
 
 COPY --from=build /opt/latw /opt/latw
+# The licences. BBHx is under the GPL: its source has to be passed on together with the image.
+COPY container LICENSE /usr/share/doc/latw/
+COPY --from=build /BBHx-source.tar.gz /usr/share/doc/latw/
+LABEL org.opencontainers.image.title="LISA Analysis Tools Workshop" \
+      org.opencontainers.image.description="The tutorials of LISA Analysis Tools with everything they need, for the CPU" \
+      org.opencontainers.image.source="https://github.com/lisa-analysis-tools/LATW" \
+      org.opencontainers.image.licenses="Apache-2.0 AND GPL-3.0-or-later AND MIT"
 ENV PATH=/opt/latw/bin:$PATH \
     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
     JAX_PLATFORMS=cpu \
