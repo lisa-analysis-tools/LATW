@@ -1,6 +1,7 @@
 # Only what the Dockerfile copies.
 *
 !container
+!LICENSE
 !tutorials
 tutorials/gf_output*
 tutorials/further/gf_output*
