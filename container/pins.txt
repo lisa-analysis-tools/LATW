@@ -7,10 +7,10 @@
 # requests are merged, move to `dev` (GPUBackendTools: `spline`).
 #
 # name               repository                                                          commit                                     branch
-GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          b1420641afcf00406a0503fe51733c0c460a309f   tidy
-Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     5275e6043bc5f977ac41e06f2232e8c1cf375ab5   tidy
-lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      4be2d181c219970c6b4bb134f1e6fff48bc04c91   gpu-next
-BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     c45450d1fcce86d13be1f93d9e557a0ac7186b19   physics-checks
-GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    12fa78cccbf797b19777fba11cb38729a9186ab5   fd-closed-form
+GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          2712c538e35b9e708353f9b35919252ef183ba67   batch-2
+Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     c6bff51f61ea8b67189d9f19dd33e6097a89f82c   batch-2
+lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      c467cbb0c2591e9a2216c49a04d1ff0b701eeea5   batch-2
+BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     85ac3947fcfbe58d2e2404f519a56738d6b1e338   batch-2
+GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    da0a2c3ee2de6c43c0125f8c060926f94c37659e   batch-2
 phentax              https://github.com/asantini29/phentax.git                           2ac7c2b0b79610fb28f214d2a693a1fb96871cb0   main
 FastEMRIWaveforms    https://github.com/lisa-analysis-tools/FastEMRIWaveforms.git        cc6405091f6070dc5296f450b02b2804410e4824   milestone-aspen
