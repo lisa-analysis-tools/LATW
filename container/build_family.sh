@@ -24,9 +24,6 @@ flags=(
     # the LAPACK of the system, and no download when it is missing
     -C cmake.define.GBT_LAPACKE_DETECT_WITH=PKGCONFIG
     -C cmake.define.GBT_LAPACKE_FETCH=OFF
-    # kernels behind GBXYZTDIWaveform and GBGPU.run_wave (tutorials 04, 06, 10, X1, X6).
-    # Only a GPU build downloads something for them.
-    -C cmake.define.GBGPU_WITH_SHAREDMEM=ON
 )
 for package in GBT LISATOOLS BBHX GBGPU FEW; do
     flags+=(-C "cmake.define.${package}_WITH_GPU=OFF" -C "cmake.define.${package}_MARCH=$march")

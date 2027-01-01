@@ -125,13 +125,12 @@ git clone -b dev https://github.com/lisa-analysis-tools/LATW.git
 git clone -b dev https://github.com/lisa-analysis-tools/lisa-analysis-tools.git LISAanalysistools
 conda env create -f LATW/environment.yml
 conda activate lisatools
-GBGPU_WITH_SHAREDMEM=ON bash LISAanalysistools/install.sh
+bash LISAanalysistools/install.sh
 pip install chainconsumer "enchilada>=0.4,<0.5"
 ```
 
 `install.sh` clones the other packages next to these two, and compiles all of them. It downloads 1 GB,
 and takes about as long as building the image. It worked if it ends with `==> done`.
-`GBGPU_WITH_SHAREDMEM=ON` adds the kernels that tutorials 04, 06, 10, 11, X1 and X6 use.
 
 Now open the install check, and run all its cells:
 
