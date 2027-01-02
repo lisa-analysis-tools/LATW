@@ -149,7 +149,7 @@ cd <your LATW clone>\tutorials; python -m jupyter lab
 Pick the `latw` kernel, and start Jupyter from `tutorials/` (Tutorial 2 imports the local
 `pnbeyondGR_example.py`). Verified so far: all eight `*-complete` notebooks executed (Tutorial 0 as is,
 the others with reduced sampler step counts); full-length runs have not been done on Windows. The
-challenge notebook also needs an eryn 1.2.6 `TransformContainer` fix in cell 17 (pending, separate PR).
+challenge notebook in this repository works with eryn 1.2.6 and later.
 
 ## 7. Troubleshooting
 - **Kernel dies, exit code `0xC06D007F` / `-1066598273`:** the env is on MKL BLAS. `mamba install -n latw`
