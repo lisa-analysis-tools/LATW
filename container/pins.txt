@@ -9,8 +9,8 @@
 # name               repository                                                          commit                                     branch
 GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          7dd7f30b40bdd3352c0ac98416a765157bccadb5   batch-2
 Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     8359e2614ff13d18b3ab00e1a2e337d6e5d9c9d0   batch-2
-lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      d722105368b14e785f8bdd57dc7801aefaf9e8ff   batch-2
-BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     0ae6016f0085b59817e6334f9bd4370b79c5dd6b   batch-2
+lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      aad8a550744689d0e7afe51bb83721b71648af12   batch-2
+BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     9a1e219e99bdd0a3856dc9bea9e7c8ee7545dfa1   batch-2
 GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    9d7c60cbc6159b4808ffcd062340179c381be3e5   batch-2
 phentax              https://github.com/asantini29/phentax.git                           2ac7c2b0b79610fb28f214d2a693a1fb96871cb0   main
 FastEMRIWaveforms    https://github.com/lisa-analysis-tools/FastEMRIWaveforms.git        cc6405091f6070dc5296f450b02b2804410e4824   milestone-aspen
