@@ -47,8 +47,9 @@ each section opens with a TL;DR and one minimal cell. The parts called
   by Michael Coughlin; it runs with a small eclipse model, or with `lcurve_rs`)
 - `11` Blocks that take turns — write a galactic binary and the noise as two
   small classes and fit them together, in a test fit with one walker. Why one
-  walker is not enough for a result, and how a block written for
-  [enchilada](https://github.com/nsgs-analysis-center/enchilada) runs here.
+  walker is not enough for a result, how a block written for
+  [enchilada](https://github.com/nsgs-analysis-center/enchilada) runs here, and
+  the same blocks in a fit with four walkers.
 
 **Exercise track** (`tutorials/further/`) — the workshop series proper
 (Tasks + Questions; answers in `further/answers/`). Baseline: if you want
