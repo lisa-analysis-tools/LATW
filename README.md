@@ -30,7 +30,7 @@ each section opens with a TL;DR and one minimal cell. The parts called
 - `01` A first global fit — find a galactic binary in simulated data, look at
   what comes out, and change the data.
 - `02` Stock global fits in depth — data processors, settings, recipes,
-  and writing your own Move-level module.
+  and writing your own operator.
 - `03` Stock global fit gallery — a deep demo of every stock fit.
 - `04` Foundations — domains (TD/FD/STFT/WDM), sensitivity, the detector,
   and `AnalysisContainer` (from one SNR to the global fit's residuals).
