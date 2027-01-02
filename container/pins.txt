@@ -3,13 +3,13 @@
 # To move to newer code, change a commit here and build the image again. Nothing
 # else names a commit. The branch is only a note that says where the commit is.
 #
-# These branches hold all open pull requests together, and were tested together. When the pull
+# For the second beta: tutorial 11 needs `fit.add_block`, which is on `external-blocks`. When these pull
 # requests are merged, move to `dev` (GPUBackendTools: `spline`).
 #
 # name               repository                                                          commit                                     branch
-GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          7dd7f30b40bdd3352c0ac98416a765157bccadb5   batch-2
+GPUBackendTools      https://github.com/lisa-analysis-tools/GPUBackendTools.git          094e3086329a16857168740987d9fa452cef864f   beta-2
 Eryn                 https://github.com/lisa-analysis-tools/Eryn.git                     8359e2614ff13d18b3ab00e1a2e337d6e5d9c9d0   batch-2
-lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      024677dd972deb7d2cae4b09f13e35e0e9568099   batch-2
+lisa-analysis-tools  https://github.com/lisa-analysis-tools/lisa-analysis-tools.git      5810abb028a33d9b7b09acd50f0eb1795cffba30   beta-2
 BBHx                 https://github.com/lisa-analysis-tools/BBHx.git                     9a1e219e99bdd0a3856dc9bea9e7c8ee7545dfa1   batch-2
 GBGPU                https://github.com/lisa-analysis-tools/GBGPU.git                    9d7c60cbc6159b4808ffcd062340179c381be3e5   batch-2
 phentax              https://github.com/asantini29/phentax.git                           2ac7c2b0b79610fb28f214d2a693a1fb96871cb0   main
